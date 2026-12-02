@@ -65,3 +65,8 @@ affinity:
 # http endpoint where nvidia kvm driver is hosted
 # this will be pulled and installed by the daemonset on runtime
 driverLocation: "HTTPENDPOINT/NVIDIA-Linux-x86_64-525.60.12-vgpu-kvm.run"
+# kernel module type passed to the driver installer as --kernel-module-type:
+# "open" or "proprietary". Empty keeps the installer default. Needs a 560 or
+# newer installer. The node annotation sriovgpu.harvesterhci.io/kernel-module-type
+# overrides it per node.
+driverKernelModuleType: ""
