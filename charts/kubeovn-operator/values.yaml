@@ -99,7 +99,7 @@ configurationSpec:
     hardwareOffload: false
     hostTunnelSrc: false
     logicalGateway: false
-    lsCtSkipOstLportIPS: true
+    lsCtSkipOstLportIPS: false
     lsDnatModDlDst: true
     secureServing: false
     setGeneveTxOff: false
