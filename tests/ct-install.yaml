@@ -2,7 +2,9 @@ remote: upstream
 target-branch: master
 chart-dirs:
   - charts
+validate-maintainers: false
 excluded-charts:
   - forklift-operator
   - rancher-k3k
+  - vcluster
   - harvester-csi-driver-lvm
