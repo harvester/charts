@@ -13915,6 +13915,18 @@ entries:
     version: 0.0.0-dev
   kubeovn-operator:
   - apiVersion: v2
+    appVersion: v1.17.2-dev.1
+    created: "2026-12-04T23:37:39.206312315Z"
+    description: A Helm chart for kubeovn-operator
+    digest: 2eee8fcf7449798d4069a70fb2385403d2b252bb024402c67a821ec7e76ac349
+    maintainers:
+    - name: harvester
+    name: kubeovn-operator
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/kubeovn-operator-1.17.2-dev.1/kubeovn-operator-1.17.2-dev.1.tgz
+    version: 1.17.2-dev.1
+  - apiVersion: v2
     appVersion: v1.17.2-dev.0
     created: "2026-12-04T07:34:24.694709685Z"
     description: A Helm chart for kubeovn-operator
@@ -14263,6 +14275,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/kubeovn-operator-0.0.1-dev/kubeovn-operator-0.0.1-dev.tgz
     version: 0.0.1-dev
   kubeovn-operator-crd:
+  - apiVersion: v2
+    appVersion: v1.17.2-dev.1
+    created: "2026-12-04T23:37:39.345535812Z"
+    description: A Helm chart for kubeovn-operator crds
+    digest: ac30f39fd4ddc4edca3290a067e98db3941970c2490a5671fcf68a8c492f28d8
+    maintainers:
+    - name: harvester
+    name: kubeovn-operator-crd
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/kubeovn-operator-crd-1.17.2-dev.1/kubeovn-operator-crd-1.17.2-dev.1.tgz
+    version: 1.17.2-dev.1
   - apiVersion: v2
     appVersion: v1.17.2-dev.0
     created: "2026-12-04T07:34:24.840706456Z"
@@ -16002,4 +16026,4 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/vcluster-0.0.0-dev/vcluster-0.0.0-dev.tgz
     version: 0.0.0-dev
-generated: "2026-12-04T07:34:24.843773206Z"
+generated: "2026-12-04T23:37:39.347711376Z"
