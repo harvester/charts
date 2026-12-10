@@ -54,7 +54,7 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 Create the name of the service account to use
 */}}
 {{- define "harvester-cloud-provider.serviceAccountName" -}}
-{{- default (include "harvester-cloud-provider.fullname" .) .Values.serviceAccount.name }}
+{{- default (include "harvester-cloud-provider.name" .) .Values.serviceAccount.name }}
 {{- end }}
 
 {{/*
