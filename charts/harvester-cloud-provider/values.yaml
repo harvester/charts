@@ -76,11 +76,25 @@ imagePullSecrets: []
 nameOverride: ""
 fullnameOverride: ""
 
+# Pod-level securityContext for the harvester-cloud-provider Deployment.
+podSecurityContext: {}
+
+# Container-level securityContext for the harvester-cloud-provider container.
+securityContext: {}
+
+# PriorityClassName to apply to the harvester-cloud-provider Deployment.
+priorityClassName: ""
+
+podAnnotations: {}
+podLabels: {}
+
 serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
   # Annotations to add to the service account
   annotations: {}
   # The name of the service account to use.
-  # If not set and create is true, a name is generated using the fullname template
+  # If not set and create is true, a name is generated using the chart name
   name: ""
 
 resources: {}
