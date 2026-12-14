@@ -40,9 +40,28 @@ Then, I need to update the same manifest changes and chart version in the `relea
 1. Make sure which `release-<version>` branch you need to use. It aligns with harvester branch, for example, if you want to release a chart for Harvester v1.3.x, you should use `release-1.3` branch.
 2. Update (or create) chart files (including any manifest update) in the corresponding directory on `release-<version>` branch. (e.g. `charts/harvester-node-disk-manager`)
 
+### Harvester-Cloud-Provider and Harvester-CSI-Driver (RKE2)
 
-## Harvester-Cloud-Provider and Harvester-CSI-Driver
-These two charts are out-of-band charts for Harvester. They are used for the rancher integration. We use the `release` branch to release these two charts.
+These two charts are out-of-band charts, used for Rancher integration. They are bundled in the `rancher/rke2-runtime` image. We use the `release` branch to release these two charts.
+
+### Harvester RBAC (Rancher)
+
+The `harvester-rbac` chart contains optional RBAC resources used for Rancher integation. This chart is published in the Rancher Marketplace. The `staged-charts` GHA workflow pushes the chart to the `staging` branch in the `rancher/charts` repo.
+
+For every new Rancher minor release,
+
+- Create a new branch to track the associated chart releases
+  - E.g., branch `rancher-v2.16` is for Rancher v2.16
+- Update the following annotations in the chart's `Chart.yaml` file to match Rancher chart workflow requirements:
+  - `catalog.cattle.io/rancher-version`
+  - `catalog.cattle.io/kube-version`
+- Use the following command to stage the associated chart to Rancher:
+
+```sh
+gh workflow run stage-charts.yaml --repo harvester/charts --ref rancher-v2.N
+```
+
+Note that the `harvester-rbac` chart doesn't ship any images. Hence, its `Chart.yaml` doesn't contain the `helm.sh/images` (HIP-0015) annotation.
 
 ### Bump kube-vip Images
 
