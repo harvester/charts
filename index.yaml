@@ -1020,6 +1020,31 @@ entries:
       catalog.cattle.io/ui-component: harvester-csi-driver
     apiVersion: v2
     appVersion: v0.2.12
+    created: "2026-12-15T13:35:17.813731241Z"
+    description: A Helm chart for Harvester CSI driver
+    digest: a067d5b97d35d2e34707ae7d592bd3fefa1bf2259d5f4803f9933e6a06337239
+    keywords:
+    - infrastructure
+    - harvester
+    maintainers:
+    - name: harvester
+    name: harvester-csi-driver
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-csi-driver-0.1.36/harvester-csi-driver-0.1.36.tgz
+    version: 0.1.36
+  - annotations:
+      catalog.cattle.io/certified: rancher
+      catalog.cattle.io/display-name: Harvester CSI Driver
+      catalog.cattle.io/kube-version: '>= 1.18.0-0'
+      catalog.cattle.io/namespace: kube-system
+      catalog.cattle.io/os: linux
+      catalog.cattle.io/permits-os: linux
+      catalog.cattle.io/rancher-version: '>= 2.6.1-0 < 2.8.0-0'
+      catalog.cattle.io/release-name: harvester-csi-driver
+      catalog.cattle.io/ui-component: harvester-csi-driver
+    apiVersion: v2
+    appVersion: v0.2.12
     created: "2026-11-23T03:00:20.601597376Z"
     description: A Helm chart for Harvester CSI driver
     digest: be343538416271aff19cefd0167a3f4b154bbe51c8ba3ab40e4b67867f4a689c
@@ -16384,4 +16409,4 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/vcluster-0.0.0-dev/vcluster-0.0.0-dev.tgz
     version: 0.0.0-dev
-generated: "2026-12-14T14:34:53.035645675Z"
+generated: "2026-12-15T13:35:17.817722086Z"
