@@ -5374,6 +5374,18 @@ entries:
   harvester-networkfs-manager:
   - apiVersion: v2
     appVersion: main-head
+    created: "2026-12-17T09:29:06.590324522Z"
+    description: A Helm chart for Harvester Network Filesystem Manager
+    digest: 808d779c504a151413ff6eaabef13414b9d118036d10c2378d30d8d826611a6d
+    maintainers:
+    - name: harvester
+    name: harvester-networkfs-manager
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-networkfs-manager-1.11.0-dev.1/harvester-networkfs-manager-1.11.0-dev.1.tgz
+    version: 1.11.0-dev.1
+  - apiVersion: v2
+    appVersion: main-head
     created: "2026-10-29T12:04:42.954568381Z"
     description: A Helm chart for Harvester Network Filesystem Manager
     digest: 59d28019df4c24d5679a1059e66ae5892901fc2bbf4f460ed27e59adc7a75387
@@ -16409,4 +16421,4 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/vcluster-0.0.0-dev/vcluster-0.0.0-dev.tgz
     version: 0.0.0-dev
-generated: "2026-12-15T13:35:17.817722086Z"
+generated: "2026-12-17T09:29:06.593872595Z"
