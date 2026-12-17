@@ -36,6 +36,8 @@ spec:
                 fieldPath: spec.nodeName
           - name: "DRIVER_LOCATION"
             value: "{{ .Values.driverLocation }}"
+          - name: "DRIVER_KERNEL_MODULE_TYPE"
+            value: {{ .Values.driverKernelModuleType | default "" | quote }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
