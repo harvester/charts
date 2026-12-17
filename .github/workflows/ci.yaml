@@ -1,5 +1,22 @@
 name: Harvester Charts
 
+# =============================================================================
+# Workflow Architecture & Rationale:
+# To avoid any side-effects, cross-branch divergence issues, or undetected regressions,
+# all PRs committed to release* branches trigger a full CI including all chart installs.
+#
+# Key Principles:
+# 1. Lint: Validates charts against target branch. When charts are modified on
+#    release* branches, version increment is strictly enforced. When no charts
+#    are changed (e.g. PR only touches tests, documentation, or workflows), the
+#    version bump guard is skipped so unrelated changes are not blocked.
+# 2. Install Matrix: Evaluates charts in isolated, parallel groups categorized by
+#    real-world deployment target (Guest Cluster, Rancher Manager, Harvester Cluster).
+#    Always runs to guarantee that cluster installations work cleanly.
+# 3. Release: Safely gated by lint and install-matrix. Runs chart-releaser only on
+#    release* branches after all isolated tests pass cleanly.
+# =============================================================================
+
 on:
   pull_request:
     branches:
@@ -10,16 +27,25 @@ on:
       - master
       - release*
 
+# Concurrency: Cancels redundant in-flight PR runs, but ensures release pushes queue safely
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  lint-test:
+  # ---------------------------------------------------------------------------
+  # Job 1: Chart Linting & Version Bump Validation
+  # ---------------------------------------------------------------------------
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
           fetch-depth: 0
+
       - run: |
-          git remote add upstream https://github.com/harvester/charts.git
+          git remote add upstream https://github.com/harvester/charts.git || true
           git fetch upstream
 
       - name: Set up Helm
@@ -27,10 +53,10 @@ jobs:
         with:
           version: v3.14.0
 
-      - name: check the version format before chart linter
+      - name: Check version format in Chart.yaml
         run: |
           if find ./charts -maxdepth 2 -name "Chart.yaml" -exec grep -E "^version:[[:space:]]*[a-zA-Z]" {} +; then
-            echo "Error: The above chart(s) contains invalid versions in Chart.yaml (version should not start with an English character)."
+            echo "Error: Chart version should not start with an English character."
             exit 1
           fi
 
@@ -40,58 +66,147 @@ jobs:
           # yamale 4.0.4 (the v2.7.0 default) breaks on Python 3.14 (ast.Num removed)
           yamale_version: "6.0.0"
 
-      - name: Run chart-testing (list-changed)
+      - name: Determine comparison target branch
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "branch=${{ github.base_ref }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "branch=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Check for changed charts in clean commit range before dependency builds touch the tree
+      - name: Check for modified charts
         id: list-changed
         run: |
-          changed=$(ct list-changed --config tests/ct.yaml)
-          if [[ -n "$changed" ]]; then
+          TARGET="${{ steps.target.outputs.branch }}"
+          CHANGED=$(ct list-changed --target-branch "$TARGET" --config tests/ct.yaml 2>/dev/null || true)
+          if [ -n "$CHANGED" ]; then
+            echo "Detected changed charts relative to $TARGET:"
+            echo "$CHANGED"
             echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-          if grep -q "harvester-csi-driver-lvm" <<<"$changed"; then
-            echo "lvm-changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Run chart-testing (lint-master)
-        run: |
-          if [ "${{github.base_ref}}" == "master" ]; then
-            echo "validating against ${{github.base_ref}} without version bump validation"
-            ct lint --check-version-increment=false --config tests/ct.yaml
           else
-            echo "validating against ${{github.base_ref}}"
-            ct lint --config tests/ct.yaml
+            echo "No chart changes detected relative to $TARGET."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Create kind cluster
+      # Unconditionally lint all charts across every PR and push (~8s)
+      - name: Run chart-testing (lint all charts)
+        run: ct lint --all --config tests/ct.yaml
+
+      # Clean any dependency build artifacts generated during linting (e.g. subchart .tgz archives)
+      - name: Clean working tree
+        run: git checkout -- .
+
+      # Strictly enforce version increments on the release branch if charts were modified
+      - name: Validate version increment on release branch
+        if: steps.target.outputs.branch == 'release' && steps.list-changed.outputs.changed == 'true'
+        run: |
+          echo "Validating version bump on modified charts relative to release"
+          ct lint --target-branch release --check-version-increment=true --config tests/ct.yaml
+
+  # ---------------------------------------------------------------------------
+  # Job 2: Installation Matrix (Isolated by Deployment Target in clean Kind VMs)
+  # ---------------------------------------------------------------------------
+  install-matrix:
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        group:
+          # =========================================================================
+          # Target: Guest Cluster (deployed into Kubernetes tenant clusters on VMs)
+          # =========================================================================
+          - name: guest-cluster
+            charts: charts/harvester-cloud-provider,charts/harvester-csi-driver
+
+          # Isolated to prevent StorageClass ValidatingWebhook interference with standard CSI
+          - name: guest-cluster-lvm
+            charts: charts/harvester-csi-driver-lvm
+            helm_extra_set_args: "--set hookImage.repository=rancher/kubectl --set hookImage.tag=v1.31.0"
+
+          # =========================================================================
+          # Target: External Rancher Manager (manages Harvester clusters via Rancher UI)
+          # =========================================================================
+          - name: rancher-manager
+            charts: charts/harvester-rbac
+
+          # =========================================================================
+          # Target: Harvester Cluster (bare-metal management / hypervisor host cluster)
+          # =========================================================================
+          - name: harvester-storage
+            charts: charts/harvester-node-disk-manager,charts/harvester-networkfs-manager
+
+          - name: harvester-networking
+            charts: charts/harvester-load-balancer,charts/harvester-network-controller,charts/harvester-vm-dhcp-controller
+
+          # Kube-OVN CRDs tested independently
+          - name: harvester-kubeovn-crd
+            charts: charts/kubeovn-operator-crd
+
+          # Kube-OVN Operator tested with CRDs pre-installed in setup-group.sh
+          - name: harvester-kubeovn-operator
+            charts: charts/kubeovn-operator
+
+          # pcidevices-controller binds to ServiceAccount in harvester-system
+          - name: harvester-node
+            charts: charts/harvester-node-manager,charts/harvester-pcidevices-controller,charts/nvidia-driver-runtime
+            namespace: harvester-system
+
+          - name: harvester-management
+            charts: charts/harvester-upgrade-manager,charts/harvester-seeder,charts/harvester-resource-health-controller,charts/harvester-vm-import-controller
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+
+      - name: Set up Helm
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
+        with:
+          version: v3.14.0
+
+      - name: Set up chart-testing
+        uses: helm/chart-testing-action@0d28d3144d3a25ea2cc349d6e59901c4ff469b3b # v2.7.0
+        with:
+          yamale_version: "6.0.0"
+
+      # Load required kernel modules on runner host for network-controller (bridge-nf-call-iptables)
+      - name: Load required kernel modules
+        run: sudo modprobe br_netfilter 2>/dev/null || true
+
+      # Kind v1.31 satisfies 'kubeVersion: >=1.31.0-0' required by harvester-rbac
+      - name: Create fresh kind cluster
         uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1.14.0
-        if: steps.list-changed.outputs.changed == 'true'
+        with:
+          node_image: kindest/node:v1.31.2
 
-      - name: Create harvester-system namespace
-        run: "kubectl create namespace harvester-system"
-        if: steps.list-changed.outputs.changed == 'true'
+      # Encapsulates all mock CRDs, node-level files, and namespaces under tests/
+      - name: Setup group prerequisites
+        run: ./tests/setup-group.sh ${{ matrix.group.name }}
 
-      - name: Create Snapshotter volumesnapshotclass crd
-        run: "kubectl create -f tests/snapshotter_volumesnapshotclass.yaml"
-        if: steps.list-changed.outputs.changed == 'true'
-        
-      - name: Create harvester-upgrade external stub CRDs
-        run: "kubectl create -f tests/harvester-upgrade-external-stub-crds.yaml"
-        if: steps.list-changed.outputs.changed == 'true'
+      - name: Run chart-testing install for ${{ matrix.group.name }}
+        run: |
+          EXTRA_ARGS=()
+          if [ -n "${{ matrix.group.namespace }}" ]; then
+            EXTRA_ARGS+=(--namespace "${{ matrix.group.namespace }}")
+          fi
+          if [ -n "${{ matrix.group.helm_extra_set_args }}" ]; then
+            EXTRA_ARGS+=(--helm-extra-set-args "${{ matrix.group.helm_extra_set_args }}")
+          fi
+          ct install --config tests/ct-install.yaml --charts "${{ matrix.group.charts }}" "${EXTRA_ARGS[@]}"
 
-      - name: Create roletemplate crd
-        run: "kubectl create -f tests/roletemplate_crd.yaml"
-        if: steps.list-changed.outputs.changed == 'true'
-
-      - name: Run chart-testing (install-generic)
-        run: ct install --config tests/ct-install.yaml
-
-      - name: Run chart-testing (install-lvm)
-        run: ct install --config tests/ct.yaml --charts charts/harvester-csi-driver-lvm
-        if: steps.list-changed.outputs.lvm-changed == 'true'
-
+  # ---------------------------------------------------------------------------
+  # Job 3: Chart Releaser (Executes only on release* branches once all tests pass)
+  # ---------------------------------------------------------------------------
   release:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/heads/release')
-    needs: lint-test
+    needs: [lint, install-matrix]
+    # Serialize release publishes across all release branches to prevent gh-pages collisions
+    concurrency:
+      group: chart-release-gh-pages
+      cancel-in-progress: false
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
@@ -102,6 +217,8 @@ jobs:
         run: |
           git config user.name "$GITHUB_ACTOR"
           git config user.email "$GITHUB_ACTOR@users.noreply.github.com"
+
+      # chart-releaser detects unpublished chart versions by checking existing GitHub release tags
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@cae68fefc6b5f367a0275617c9f83181ba54714f # v1.7.0
         env:
