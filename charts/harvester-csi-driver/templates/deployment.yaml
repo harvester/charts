@@ -100,7 +100,11 @@ spec:
           volumeMounts:
             - mountPath: /csi/
               name: socket-dir
-      {{- with .Values.podSecurityContext }}
+      {{- $securityContext := deepCopy (.Values.podSecurityContext | default dict) }}
+      {{- if .Values.seLinux.enabled }}
+      {{- $securityContext = mustMergeOverwrite $securityContext (dict "seLinuxOptions" (dict "type" "harvester_csi_container_t" "level" "s0")) }}
+      {{- end }}
+      {{- with $securityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
