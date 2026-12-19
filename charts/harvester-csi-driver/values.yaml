@@ -28,9 +28,14 @@ image:
 nameOverride: ""
 fullnameOverride: ""
 
-# Pod-level securityContext for the csi-controllers Deployment. On guest clusters
-# with SELinux enforcing, set seLinuxOptions.type: spc_t to match the DaemonSet
-# pods that create the CSI socket (see harvester/harvester#10786).
+seLinux:
+  # When true, the csi-controllers pod runs as the harvester_csi_container_t
+  # SELinux type (level s0). Requires the harvester-selinux policy on the guest
+  # nodes, otherwise pods fail to start on nodes with SELinux enabled.
+  enabled: false
+
+# Extra pod-level securityContext for the csi-controllers Deployment. Kept for
+# backward compatibility; seLinux.enabled takes precedence for seLinuxOptions.
 podSecurityContext: {}
 
 # This field can be used to specify the corresponding StorageClass on the host cluster.
