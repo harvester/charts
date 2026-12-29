@@ -15,9 +15,9 @@ provisionerImage:
   tag: "main-head"
 
 hookImage:
-  repository: rancher/kuberlr-kubectl  # v1.35.2
+  repository: rancher/kuberlr-kubectl  # v1.36.4
   pullPolicy: IfNotPresent
-  tag: "v7.0.3"
+  tag: "v8.1.2"
 
 nameOverride: ""
 
