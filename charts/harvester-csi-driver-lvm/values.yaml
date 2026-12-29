@@ -17,7 +17,7 @@ provisionerImage:
 hookImage:
   repository: rancher/kuberlr-kubectl
   pullPolicy: IfNotPresent
-  tag: "v7.0.3"
+  tag: "v8.1.2"
 
 nameOverride: ""
 

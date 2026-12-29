@@ -4,8 +4,11 @@ metadata:
   name: delete-harvester-csi-driver-lvm-webhook
   annotations:
     "helm.sh/hook": pre-delete
-    "helm.sh/hook-delete-policy": hook-succeeded
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
 spec:
+  # Give up before Helm's 5m timeout so the uninstall reports the hook error.
+  activeDeadlineSeconds: 240
+  backoffLimit: 4
   template:
     metadata:
       name: delete-harvester-csi-driver-lvm-webhook
