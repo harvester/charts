@@ -1894,6 +1894,18 @@ entries:
   harvester-csi-driver-lvm:
   - apiVersion: v2
     appVersion: main-head
+    created: "2026-12-29T09:04:55.597426992Z"
+    description: A Helm chart for Harvester LVM CSI Driver
+    digest: c5451fb97cdae4a4c5cfe79c6b5f38b5450dfb5735d562b8338c0d083e6b2085
+    maintainers:
+    - name: harvester
+    name: harvester-csi-driver-lvm
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-csi-driver-lvm-1.11.0-dev.1/harvester-csi-driver-lvm-1.11.0-dev.1.tgz
+    version: 1.11.0-dev.1
+  - apiVersion: v2
+    appVersion: main-head
     created: "2026-10-29T12:04:42.363835135Z"
     description: A Helm chart for Harvester LVM CSI Driver
     digest: 20e902356b751310cdac6304478473d80788b93edc0d26c10e0a9735b15fe777
@@ -16621,4 +16633,4 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/vcluster-0.0.0-dev/vcluster-0.0.0-dev.tgz
     version: 0.0.0-dev
-generated: "2026-12-23T19:58:42.902797774Z"
+generated: "2026-12-29T09:04:55.602080392Z"
