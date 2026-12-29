@@ -1917,6 +1917,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/harvester-csi-driver-lvm-1.11.0-dev.0/harvester-csi-driver-lvm-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:32.943862004Z"
+    description: A Helm chart for Harvester LVM CSI Driver
+    digest: c654914ec9fcfa8be7939f6a3ee0f926e5088dbdfc255862532bda9c1d0fa112
+    maintainers:
+    - name: harvester
+    name: harvester-csi-driver-lvm
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-csi-driver-lvm-1.10.0/harvester-csi-driver-lvm-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:55.933739047Z"
     description: A Helm chart for Harvester LVM CSI Driver
@@ -2580,6 +2592,21 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/harvester-load-balancer-1.11.0-dev.0/harvester-load-balancer-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:33.200433645Z"
+    description: A load balancer implementation for Harvester
+    digest: 6acee3667abe969c71f3901f3663ccaaeba96a699028a5f247fad8f64bbe500c
+    home: https://github.com/harvester/harvester-load-balancer
+    maintainers:
+    - name: harvester
+    name: harvester-load-balancer
+    sources:
+    - https://github.com/harvester/harvester-load-balancer
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-load-balancer-1.10.0/harvester-load-balancer-1.10.0.tgz
+    version: 1.10.0
   - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:56.183893016Z"
@@ -4091,6 +4118,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/harvester-network-controller-1.11.0-dev.0/harvester-network-controller-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:33.464993697Z"
+    description: A Helm chart for Harvester Network Controller
+    digest: 8c1200e36b7ff595b5806c58210e94b6b6669b30b785151d56c1ca5c129872c1
+    maintainers:
+    - name: harvester
+    name: harvester-network-controller
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-network-controller-1.10.0/harvester-network-controller-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:56.434490011Z"
     description: A Helm chart for Harvester Network Controller
@@ -5448,6 +5487,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/harvester-networkfs-manager-1.11.0-dev.0/harvester-networkfs-manager-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:33.69027506Z"
+    description: A Helm chart for Harvester Network Filesystem Manager
+    digest: f2ce2f507322a5fed5146ffd850cb04428f650955c83306baf1affc943611bf4
+    maintainers:
+    - name: harvester
+    name: harvester-networkfs-manager
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-networkfs-manager-1.10.0/harvester-networkfs-manager-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:56.667544352Z"
     description: A Helm chart for Harvester Network Filesystem Manager
@@ -6516,6 +6567,18 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/harvester-node-disk-manager-1.11.0-dev.0/harvester-node-disk-manager-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:33.948470373Z"
+    description: A Helm chart for Harvester Node Disk Manager
+    digest: 5f372ce495cc6b2d89f5622aab0c654ac73342462f943e43f3607bae5ec01e20
+    maintainers:
+    - name: harvester
+    name: harvester-node-disk-manager
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-node-disk-manager-1.10.0/harvester-node-disk-manager-1.10.0.tgz
+    version: 1.10.0
   - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:56.879135373Z"
@@ -7946,6 +8009,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/harvester-node-manager-1.11.0-dev.0/harvester-node-manager-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:34.175491868Z"
+    description: A Helm chart for Harvester Node Manager
+    digest: 260efd518e9d894cd3da053090e41b96af5e9e40a56825773feff73531372458
+    maintainers:
+    - name: harvester
+    name: harvester-node-manager
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-node-manager-1.10.0/harvester-node-manager-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:57.11720305Z"
     description: A Helm chart for Harvester Node Manager
@@ -9266,6 +9341,18 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/harvester-pcidevices-controller-1.11.0-dev.0/harvester-pcidevices-controller-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:34.466355298Z"
+    description: A Helm chart for Harvester PCI devices controller
+    digest: ac853b42bf168fb3ddca297e67816c7ce3c91014e16285a4d7e2b2a3c6e98628
+    maintainers:
+    - name: harvester
+    name: harvester-pcidevices-controller
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-pcidevices-controller-1.10.0/harvester-pcidevices-controller-1.10.0.tgz
+    version: 1.10.0
   - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:57.314859798Z"
@@ -10690,6 +10777,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/harvester-resource-health-controller-1.11.0-dev.0/harvester-resource-health-controller-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:34.698654871Z"
+    description: A Helm chart for the Harvester resource health controller
+    digest: f8f6d10baba8c7ac5a5c66539da6af2679be95f9b981bd4e64d311b4eb0aa801
+    maintainers:
+    - name: harvester
+    name: harvester-resource-health-controller
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-resource-health-controller-1.10.0/harvester-resource-health-controller-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:57.513732837Z"
     description: A Helm chart for the Harvester resource health controller
@@ -10763,6 +10862,18 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/harvester-seeder-1.11.0-dev.0/harvester-seeder-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:34.932646863Z"
+    description: A Helm chart for Harvester Seeder
+    digest: c80d24557f7f0636e057f16941a8f971188d81ebae705431c3777dfd52a19be1
+    maintainers:
+    - name: harvester
+    name: harvester-seeder
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-seeder-1.10.0/harvester-seeder-1.10.0.tgz
+    version: 1.10.0
   - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:57.727646872Z"
@@ -11924,6 +12035,23 @@ entries:
   - annotations:
       kubebuilder.io/generated-by: kubebuilder
     apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:35.196712348Z"
+    description: A Helm chart to distribute harvester-upgrade-manager
+    digest: 1fc65a500e477ad971829ca3c7957b4c29f5d402f191b2c0e5fe9bc5ffba6033
+    keywords:
+    - kubernetes
+    - operator
+    maintainers:
+    - name: harvester
+    name: harvester-upgrade-manager
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-upgrade-manager-1.10.0/harvester-upgrade-manager-1.10.0.tgz
+    version: 1.10.0
+  - annotations:
+      kubebuilder.io/generated-by: kubebuilder
+    apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:57.945351463Z"
     description: A Helm chart to distribute harvester-upgrade-manager
@@ -12563,6 +12691,18 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/harvester-vm-dhcp-controller-1.11.0-dev.0/harvester-vm-dhcp-controller-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:35.462990079Z"
+    description: A Helm chart for Harvester VM DHCP Controller
+    digest: d706adfb9ccabae44f62b0b05f8fe43443efff5c09dde7d8c47a7868e747f8fb
+    maintainers:
+    - name: harvester
+    name: harvester-vm-dhcp-controller
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-vm-dhcp-controller-1.10.0/harvester-vm-dhcp-controller-1.10.0.tgz
+    version: 1.10.0
   - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:58.134380181Z"
@@ -13236,6 +13376,18 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/harvester-vm-import-controller-1.11.0-dev.0/harvester-vm-import-controller-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:35.714657716Z"
+    description: A Helm chart for Kubernetes
+    digest: 11124168424d2e34b7ba6837645467e99f7a9ad7e71328dc9030dbbdec92036e
+    maintainers:
+    - name: harvester
+    name: harvester-vm-import-controller
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/harvester-vm-import-controller-1.10.0/harvester-vm-import-controller-1.10.0.tgz
+    version: 1.10.0
   - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:58.37533192Z"
@@ -15184,6 +15336,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/nvidia-driver-runtime-1.11.0-dev.0/nvidia-driver-runtime-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:35.978247096Z"
+    description: A Helm chart for Kubernetes
+    digest: 6745cb7b4528f4d33e8727a4452a58027d5d9a8634e0bfa164db768115772576
+    maintainers:
+    - name: harvester
+    name: nvidia-driver-runtime
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/nvidia-driver-runtime-1.10.0/nvidia-driver-runtime-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:58.608065278Z"
     description: A Helm chart for Kubernetes
@@ -16289,6 +16453,18 @@ entries:
     - https://github.com/harvester/charts/releases/download/rancher-k3k-1.11.0-dev.0/rancher-k3k-1.11.0-dev.0.tgz
     version: 1.11.0-dev.0
   - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-29T13:04:36.195954603Z"
+    description: A Helm chart for installing rancher using k3k
+    digest: 5c3ba73b02c744c111c0a5f4dd0ed6de5c30950b4d653088783176db9f9f9962
+    maintainers:
+    - name: harvester
+    name: rancher-k3k
+    type: application
+    urls:
+    - https://github.com/harvester/charts/releases/download/rancher-k3k-1.10.0/rancher-k3k-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
     appVersion: v1.10.0-rc6
     created: "2026-12-21T05:42:58.821397811Z"
     description: A Helm chart for installing rancher using k3k
@@ -16633,4 +16809,4 @@ entries:
     urls:
     - https://github.com/harvester/charts/releases/download/vcluster-0.0.0-dev/vcluster-0.0.0-dev.tgz
     version: 0.0.0-dev
-generated: "2026-12-29T09:04:55.602080392Z"
+generated: "2026-12-29T13:04:36.200015411Z"
